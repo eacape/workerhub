@@ -1,0 +1,12 @@
+# WorkerHub 不再需要 Redis
+# 使用 Caffeine 内存缓存
+# 如果将来需要其他服务，可以在这里添加
+version: '3.8'
+
+services:
+  # 暂无外部依赖
+  # 后端和前端直接启动即可
+
+# 注释：
+# 本项目使用 Caffeine 内存缓存，不需要 Redis
+# 直接启动后端和前端即可

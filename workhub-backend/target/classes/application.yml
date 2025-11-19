@@ -1,0 +1,79 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/plain,text/css,application/javascript
+
+spring:
+  application:
+    name: workerhub-backend
+
+  # Cache 配置
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=1h
+
+  # Jackson 配置
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+
+# AI 配置
+ai:
+  provider: ${AI_PROVIDER:qwen}  # qwen (通义千问)
+
+  # 通义千问配置
+  qwen:
+    api-key: ${QWEN_API_KEY:sk-f2017f2e6ae94f1ab682fe46f6cc4573}
+    model: ${QWEN_MODEL:qwen-plus}
+    temperature: 0.8
+    max-tokens: 500
+    timeout: 60s
+
+# 限流配置
+rate-limit:
+  enabled: true
+  # IP 级别限流：每分钟 20 次
+  ip:
+    capacity: 3
+    refill-tokens: 3
+    refill-period: 60s
+  # 全局限流：每秒 100 次
+  global:
+    capacity: 100
+    refill-tokens: 100
+    refill-period: 1s
+
+# 缓存配置
+cache:
+  enabled: true
+  # AI 响应缓存时长（秒）
+  ai-response-ttl: 3600
+
+# CORS 配置
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://boss.eacape.press}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+  allowed-headers: "*"
+  allow-credentials: true
+  max-age: 3600
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.workerhub.app: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
